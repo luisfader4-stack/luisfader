@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Civilizaciones Antiguas: Incas, Aztecas y Mayas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #fef7e0;
+            color: #2c2b28;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fffaf2;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            text-align: center;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7b3f00, #b4652a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .sub {
+            text-align: center;
+            font-style: italic;
+            color: #7e5a3a;
+            border-bottom: 2px solid #eeddbb;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* cards de civilizaciones */
+        .civ-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 260px;
+            background: #ffffffea;
+            border-radius: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #f0e2cf;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem 0.6rem;
+            font-size: 1.9rem;
+            font-weight: bold;
+            background: #f9eedb;
+            border-bottom: 3px solid;
+        }
+
+        .incas .card-header { border-bottom-color: #d98c2b; color: #a55310; }
+        .aztecas .card-header { border-bottom-color: #2c7a47; color: #1d6f3c; }
+        .mayas .card-header { border-bottom-color: #c97e2a; color: #b45f1b; }
+
+        .card-content {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+
+        .card-content p {
+            margin-bottom: 0.7rem;
+            font-size: 0.98rem;
+        }
+
+        .card-content strong {
+            color: #a55412;
+        }
+
+        /* secciones estilo preguntas */
+        .section {
+            background: #fff6eb;
+            border-radius: 1.8rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-left: 8px solid #e2bc89;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: #fae9d4;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            color: #5a3e28;
+        }
+
+        .question-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .question-item {
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f2e0ce;
+            font-weight: 500;
+        }
+
+        .truefalse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .tf-item {
+            background: #ffffffdb;
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            border: 1px solid #f3e3d1;
+        }
+
+        .tf-text {
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .badge {
+            font-weight: bold;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            background: #f1e3d4;
+            color: #7b4a2a;
+        }
+
+        .match-section {
+            background: #efe2d1;
+            border-radius: 1.8rem;
+            padding: 1.5rem 2rem;
+        }
+
+        .match-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 1.2rem 0 0.5rem;
+        }
+
+        .match-row {
+            background: #fffcf5;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border: 1px solid #dcccaa;
+        }
+
+        .match-desc {
+            font-weight: 600;
+            flex: 2;
+            color: #2c3e2b;
+        }
+
+        .match-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .civ-btn {
+            background: #f3e5d4;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #4f3a28;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .civ-btn:hover {
+            background: #e7cfb5;
+            transform: scale(0.97);
+        }
+
+        .civ-btn.selected {
+            background: #b97f44;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .feedback {
+            margin-left: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: normal;
+        }
+
+        .feedback.correct {
+            color: #2a6b2f;
+        }
+
+        .feedback.wrong {
+            color: #bc4e2c;
+        }
+
+        button.reset-btn {
+            background: #9b6a3c;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        button.reset-btn:hover {
+            background: #784e28;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #b2926a;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.2rem;
+            }
+            h1 { font-size: 2rem; }
+            .section h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌎 Civilizaciones antiguas</h1>
+    <div class="sub">Incas · Aztecas · Mayas — legado ancestral</div>
+
+    <!-- Tarjetas resumen -->
+    <div class="civ-grid">
+        <div class="card incas">
+            <div class="card-header">🏔️ Los Incas</div>
+            <div class="card-content">
+                <p><strong>Ubicación:</strong> Región andina (Perú actual). Imperio Tahuantinsuyo.</p>
+                <p><strong>Economía:</strong> Basada en trabajo para el Estado, sin dinero. Cultivaban maíz, papas, quinoa.</p>
+                <p><strong>Guerras:</strong> Conquistaron pueblos, ejército organizado.</p>
+                <p><strong>Dios principal:</strong> Inti (el sol). Adoraban la naturaleza.</p>
+                <p><strong>Arquitectura:</strong> Casas de piedra, ciudades montañosas, terrazas de cultivo.</p>
+            </div>
+        </div>
+        <div class="card aztecas">
+            <div class="card-header">🌄 Los Aztecas</div>
+            <div class="card-content">
+                <p><strong>Ubicación:</strong> Centro de México. Capital: Tenochtitlán.</p>
+                <p><strong>Gobierno:</strong> Emperador con nobles y sacerdotes.</p>
+                <p><strong>Economía:</strong> Comercio en mercados, trueque con cacao, telas.</p>
+                <p><strong>Guerreros:</strong> Conquistaban pueblos, prisioneros para rituales.</p>
+                <p><strong>Dios clave:</strong> Huitzilopochtli (sol y guerra).</p>
+                <p><strong>Innovación:</strong> Chinampas, canales, templos escalonados.</p>
+            </div>
+        </div>
+        <div class="card mayas">
+            <div class="card-header">🌿 Los Mayas</div>
+            <div class="card-content">
+                <p><strong>Ubicación:</strong> Sur de México y Centroamérica.</p>
+                <p><strong>Organización:</strong> Ciudades independientes, cada una con su gobernante.</p>
+                <p><strong>Economía:</strong> Agricultura: maíz, cacao, frijoles.</p>
+                <p><strong>Conflictos:</strong> Guerras entre ciudades, no un imperio unificado.</p>
+                <p><strong>Dioses:</strong> Relacionados con naturaleza, maíz, lluvia.</p>
+                <p><strong>Sabiduría:</strong> Avances en astronomía, matemáticas, calendarios.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📖 Preguntas de comprensión -->
+    <div class="section">
+        <h2>📖 Preguntas de comprensión</h2>
+        <div class="question-list">
+            <div class="question-item">🔹 ¿Dónde vivían los incas?<br> <span style="font-weight: normal;">✅ En la región de los Andes (actual Perú).</span></div>
+            <div class="question-item">🔹 ¿Cómo era la economía de los incas?<br> <span style="font-weight: normal;">✅ Basada en trabajo para el Estado, sin uso de moneda.</span></div>
+            <div class="question-item">🔹 ¿Quién gobernaba a los aztecas?<br> <span style="font-weight: normal;">✅ El emperador con ayuda de nobles y sacerdotes.</span></div>
+            <div class="question-item">🔹 ¿Qué usaban los aztecas para comerciar?<br> <span style="font-weight: normal;">✅ Productos como cacao o telas (trueque).</span></div>
+            <div class="question-item">🔹 ¿Los mayas tenían un solo imperio?<br> <span style="font-weight: normal;">✅ No, eran muchas ciudades independientes.</span></div>
+            <div class="question-item">🔹 ¿Qué cultivaban los mayas?<br> <span style="font-weight: normal;">✅ Maíz, cacao y frijoles.</span></div>
+        </div>
+    </div>
+
+    <!-- ✅ Verdadero o falso interactivo -->
+    <div class="section">
+        <h2>✅ Verdadero o falso</h2>
+        <div class="truefalse-grid" id="truefalse-container">
+            <!-- Dinámicos pero estáticos con js para feedback visual -->
+        </div>
+        <button class="reset-btn" id="resetTF">🔄 Reiniciar respuestas</button>
+    </div>
+
+    <!-- 🧠 ¿A qué civilización se refiere? (Emparejar) -->
+    <div class="section match-section">
+        <h2>🧠 ¿A qué civilización se refiere?</h2>
+        <p style="margin-bottom: 1rem; font-style: italic;">Elige: Incas / Aztecas / Mayas para cada descripción</p>
+        <div id="matchQuizContainer" class="match-grid">
+            <!-- se genera dinámicamente -->
+        </div>
+        <button class="reset-btn" id="resetMatch">⟳ Reiniciar respuestas del juego</button>
+        <div id="matchGlobalFeedback" style="margin-top: 1rem; font-weight: bold; text-align: center;"></div>
+    </div>
+    <footer>🌱 Conocimiento ancestral — basado en el texto educativo</footer>
+</div>
+
+<script>
+    // -------- Datos para Verdadero o falso --------
+    const tfStatements = [
+        { text: "Los incas usaban dinero.", correct: false },
+        { text: "Los aztecas eran guerreros.", correct: true },
+        { text: "Los mayas tenían un solo emperador.", correct: false },
+        { text: "Los incas adoraban al sol.", correct: true },
+        { text: "Los aztecas vivían en Tenochtitlán.", correct: true },
+        { text: "Los mayas no cultivaban alimentos.", correct: false }
+    ];
+
+    // almacenar estado seleccionado: null = sin responder, true/false = respuesta
+    let tfAnswers = new Array(tfStatements.length).fill(null);
+
+    function renderTrueFalse() {
+        const container = document.getElementById('truefalse-container');
+        if (!container) return;
+        container.innerHTML = '';
+        tfStatements.forEach((stmt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'tf-item';
+            const textSpan = document.createElement('span');
+            textSpan.className = 'tf-text';
+            textSpan.textContent = stmt.text;
+            const trueBtn = document.createElement('button');
+            trueBtn.textContent = 'Verdadero';
+            trueBtn.className = 'civ-btn';
+            trueBtn.style.background = tfAnswers[idx] === true ? '#2a6b2f' : '#f3e5d4';
+            trueBtn.style.color = tfAnswers[idx] === true ? 'white' : '#4f3a28';
+            const falseBtn = document.createElement('button');
+            falseBtn.textContent = 'Falso';
+            falseBtn.className = 'civ-btn';
+            falseBtn.style.background = tfAnswers[idx] === false ? '#bc4e2c' : '#f3e5d4';
+            falseBtn.style.color = tfAnswers[idx] === false ? 'white' : '#4f3a28';
+            
+            const feedbackSpan = document.createElement('span');
+            feedbackSpan.className = 'feedback';
+            if (tfAnswers[idx] !== null) {
+                const isCorrect = (tfAnswers[idx] === stmt.correct);
+                feedbackSpan.textContent = isCorrect ? '✓ Correcto' : '✗ Incorrecto';
+                feedbackSpan.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
+            } else {
+                feedbackSpan.textContent = '';
+            }
+
+            trueBtn.addEventListener('click', () => {
+                tfAnswers[idx] = true;
+                renderTrueFalse();
+            });
+            falseBtn.addEventListener('click', () => {
+                tfAnswers[idx] = false;
+                renderTrueFalse();
+            });
+            div.appendChild(textSpan);
+            div.appendChild(trueBtn);
+            div.appendChild(falseBtn);
+            div.appendChild(feedbackSpan);
+            container.appendChild(div);
+        });
+    }
+
+    function resetTrueFalse() {
+        tfAnswers.fill(null);
+        renderTrueFalse();
+    }
+
+    // ---------- Juego de asociar civilización ----------
+    const matchItems = [
+        { description: "Vivían en los Andes y construían terrazas.", correct: "Incas", userChoice: null },
+        { description: "Tenían una gran ciudad llamada Tenochtitlán.", correct: "Aztecas", userChoice: null },
+        { description: "No tenían un imperio unificado.", correct: "Mayas", userChoice: null },
+        { description: "Su economía era basada en el trabajo para el Estado.", correct: "Incas", userChoice: null },
+        { description: "Eran conocidos por sus mercados y comercio.", correct: "Aztecas", userChoice: null },
+        { description: "Eran expertos en astronomía y matemáticas.", correct: "Mayas", userChoice: null }
+    ];
+
+    let matchData = [...matchItems]; // copia mutable
+
+    function renderMatchQuiz() {
+        const container = document.getElementById('matchQuizContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        let allAnswered = true;
+        matchData.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'match-row';
+            const descDiv = document.createElement('div');
+            descDiv.className = 'match-desc';
+            descDiv.textContent = item.description;
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'match-buttons';
+            const civs = ['Incas', 'Aztecas', 'Mayas'];
+            civs.forEach(civ => {
+                const btn = document.createElement('button');
+                btn.textContent = civ;
+                btn.className = 'civ-btn';
+                if (item.userChoice === civ) {
+                    btn.classList.add('selected');
+                    btn.style.background = '#b97f44';
+                    btn.style.color = 'white';
+                } else {
+                    btn.style.background = '#f3e5d4';
+                    btn.style.color = '#4f3a28';
+                }
+                btn.addEventListener('click', () => {
+                    matchData[idx].userChoice = civ;
+                    renderMatchQuiz();
+                    updateMatchGlobalFeedback();
+                });
+                btnGroup.appendChild(btn);
+            });
+            // feedback individual
+            const fbSpan = document.createElement('span');
+            fbSpan.className = 'feedback';
+            if (item.userChoice !== null) {
+                const isOk = (item.userChoice === item.correct);
+                fbSpan.textContent = isOk ? '✓' : '✗';
+                fbSpan.style.fontWeight = 'bold';
+                fbSpan.style.marginLeft = '8px';
+                fbSpan.style.color = isOk ? '#2a6b2f' : '#bc4e2c';
+            } else {
+                allAnswered = false;
+                fbSpan.textContent = '?';
+                fbSpan.style.color = '#b98f62';
+            }
+            row.appendChild(descDiv);
+            row.appendChild(btnGroup);
+            row.appendChild(fbSpan);
+            container.appendChild(row);
+        });
+        // mensaje global
+        const globalDiv = document.getElementById('matchGlobalFeedback');
+        if (allAnswered && matchData.every(m => m.userChoice !== null)) {
+            const totalCorrect = matchData.filter(m => m.userChoice === m.correct).length;
+            if (totalCorrect === matchData.length) {
+                globalDiv.innerHTML = '🎉 ¡Perfecto! Conoces muy bien las civilizaciones. 🎉';
+                globalDiv.style.color = '#1f6d2b';
+            } else {
+                globalDiv.innerHTML = `📚 Has acertado ${totalCorrect} de ${matchData.length}. ¡Revisa las descripciones y vuelve a intentarlo!`;
+                globalDiv.style.color = '#b4622a';
+            }
+        } else {
+            globalDiv.innerHTML = '⭐ Selecciona una opción para cada descripción. ⭐';
+            globalDiv.style.color = '#7e5a3a';
+        }
+    }
+
+    function updateMatchGlobalFeedback() {
+        const allChosen = matchData.every(m => m.userChoice !== null);
+        const globalDiv = document.getElementById('matchGlobalFeedback');
+        if (allChosen) {
+            const correctCount = matchData.filter(m => m.userChoice === m.correct).length;
+            if (correctCount === matchData.length) {
+                globalDiv.innerHTML = '🎉 ¡Perfecto! Conoces muy bien las civilizaciones. 🎉';
+                globalDiv.style.color = '#1f6d2b';
+            } else {
+                globalDiv.innerHTML = `📚 Aciertos: ${correctCount}/${matchData.length}. Sigue intentándolo.`;
+                globalDiv.style.color = '#b4622a';
+            }
+        } else {
+            globalDiv.innerHTML = '⭐ Haz clic en Incas, Aztecas o Mayas para cada frase. ⭐';
+            globalDiv.style.color = '#7e5a3a';
+        }
+    }
+
+    function resetMatchQuiz() {
+        for (let i = 0; i < matchData.length; i++) {
+            matchData[i].userChoice = null;
+        }
+        renderMatchQuiz();
+    }
+
+    // adicional: verificar que las respuestas del texto están completas, pero dejamos interacción.
+    // inicializar todo
+    renderTrueFalse();
+    renderMatchQuiz();
+
+    // reset listeners
+    document.getElementById('resetTF')?.addEventListener('click', resetTrueFalse);
+    document.getElementById('resetMatch')?.addEventListener('click', resetMatchQuiz);
+</script>
+</body>
+</html>
